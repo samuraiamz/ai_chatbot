@@ -88,37 +88,35 @@ if question:
                 st.markdown(answer)
 
                 # Display document sources
+                if sources:
+                    with st.expander("View source documents"):
 
-if sources:
-    with st.expander("View source documents"):
+                        for source in sources:
 
-        for source in sources:
+                            st.markdown(
+                                f"**Document:** {source['source']}"
+                            )
 
-            st.markdown(
-                f"**Document:** {source['source']}"
-            )
+                            page_number = source.get("page_number", 0)
 
-            page_number = source.get("page_number", 0)
+                            if page_number > 0:
+                                st.markdown(
+                                    f"**PDF page:** {page_number}"
+                                )
+                            else:
+                                st.markdown(
+                                    "**Page:** Not available"
+                                )
 
-            if page_number > 0:
-                st.markdown(
-                    f"**PDF page:** {page_number}"
-                )
-            else:
-                st.markdown(
-                    "**Page:** Not available"
-                )
+                            st.markdown(
+                                f"**Chunk:** {source['chunk']}"
+                            )
 
-            st.markdown(
-                f"**Chunk:** {source['chunk']}"
-            )
+                            st.markdown("**Retrieved passage:**")
 
-            st.markdown("**Retrieved passage:**")
+                            st.write(source["content"])
 
-            st.write(source["content"])
-
-            st.divider()
-
+                            st.divider()
 
                 # Save assistant response
                 st.session_state.messages.append({
