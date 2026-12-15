@@ -1,5 +1,10 @@
 from pathlib import Path
 import streamlit as st
+from document_manager import (
+    save_uploaded_document,
+    get_indexed_documents,
+    delete_document
+)
 
 from llm import ask_chatbot
 
